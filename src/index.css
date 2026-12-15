@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-alabaster font-sans text-ink antialiased;
+  }
+  ::selection {
+    background: #9e5a3c;
+    color: #f7f6f2;
+  }
+  input[type='range'] {
+    accent-color: #9e5a3c;
+  }
+  button,
+  select,
+  input {
+    border-radius: 2px;
+  }
+  :focus-visible {
+    outline: 1px solid #9e5a3c;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .label {
+    @apply font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-muted;
+  }
+  .field {
+    @apply w-full border border-line bg-transparent px-3 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-slide-in {
+  animation: slideIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease;
+}
